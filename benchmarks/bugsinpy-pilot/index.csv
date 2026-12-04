@@ -1,0 +1,11 @@
+case_id,project,bug_id,python,buggy_revision,fixed_revision,production_files,test_files
+bugsinpy-fastapi-1,fastapi,1,3.8,766157bfb4e7dfccba09ab398e8ec444d14e947c,3397d4d69a9c2d64c1219fcbf291ea5697a4abb8,fastapi/applications.py;fastapi/encoders.py;fastapi/openapi/utils.py;fastapi/routing.py,tests/test_jsonable_encoder.py
+bugsinpy-fastapi-2,fastapi,2,3.8,210af1fd3dc0f612a08fa02a0cb3f5adb81e5bfb,02441ff0313d5b471b662293244c53e712f1243f,fastapi/routing.py,tests/test_ws_router.py
+bugsinpy-fastapi-3,fastapi,3,3.8,869c7389e22dc9ad659940fa271da76c4f3ba3b1,aea04ee32ee1942e6e1a904527bb8da6ba76abd9,fastapi/routing.py,tests/test_serialize_response_model.py
+bugsinpy-fastapi-4,fastapi,4,3.8,7ccd81f70653857bd8f3a15ee946aa3fb0edc2cb,74c4d1c1dbe6bfdb05d6e4fc767ffe062398f0a3,fastapi/openapi/utils.py,tests/test_param_in_path_and_dependency.py
+bugsinpy-luigi-1,luigi,1,3.8,1164eb6b85b8a70f596dbb99452bec513e72c12e,aec5dc2ed8db53fc282a0bd24aabe59031b6d1ba,luigi/server.py,test/server_test.py::MetricsHandlerTest::test_get
+bugsinpy-luigi-2,luigi,2,3.8,baa54c9f4f809692d62d4c3e4497161717c76550,24e85945ae39e5975491527e00c3f0f64b42ea6e,luigi/contrib/beam_dataflow.py,test/contrib/beam_dataflow_test.py
+bugsinpy-pysnooper-2,PySnooper,2,3.8,e21a31162f4c54be693d8ca8260e42393b39abd3,814abc34a098c1b98cb327105ac396f985d2413e,pysnooper/tracer.py,tests/test_pysnooper.py
+bugsinpy-sanic-1,sanic,1,3.8,e7001b00747b659f7042b0534802b936ee8a53e0,44973125c15304b4262c51c78b5a86bd1daafa86,examples/blueprint_middlware_execution_order.py;sanic/app.py,tests/test_blueprints.py
+bugsinpy-sanic-3,sanic,3,3.8,91f6abaa81248189fbcbdf685e8bdcbb7846609f,861e87347a2d373d6ffa387965a6887c83af632c,sanic/app.py,tests/test_url_for.py
+bugsinpy-fastapi-5,fastapi,5,3.8,7cea84b74ca3106a7f861b774e9d215e5228728f,75a07f24bf01a31225ee687f3e2b3fc1981b67ab,fastapi/utils.py,tests/test_filter_pydantic_sub_model.py

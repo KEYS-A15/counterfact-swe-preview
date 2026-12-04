@@ -1,0 +1,8 @@
+.venv/
+.uv-cache/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+results/*.jsonl
+!results/.gitkeep
+benchmarks/worktrees/

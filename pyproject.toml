@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "counterfact-swe"
+version = "0.1.0"
+description = "Deterministic counterfactual change-impact baseline for Python repositories"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-testmon>=2.2.0",
+]
+
+[project.scripts]
+counterfact = "counterfact.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/counterfact"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src/counterfact", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

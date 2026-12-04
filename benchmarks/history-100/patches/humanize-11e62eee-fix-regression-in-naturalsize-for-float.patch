@@ -1,0 +1,13 @@
+diff --git a/src/humanize/filesize.py b/src/humanize/filesize.py
+index 5650d02..bdadd55 100644
+--- a/src/humanize/filesize.py
++++ b/src/humanize/filesize.py
+@@ -94,7 +94,7 @@ def naturalsize(
+         return f"{bytes_} Byte"
+ 
+     if abs_bytes < base:
+-        return f"{int(bytes_)}B" if gnu else f"{int(bytes_)} Bytes"
++        return f"{bytes_}B" if gnu else f"{bytes_} Bytes"
+ 
+     for i, s in enumerate(suffix, 2):
+         unit = base**i

@@ -1,0 +1,11 @@
+project,bug_id,extra_requirements,test_target
+fastapi,1,setuptools<70
+fastapi,2,setuptools<70
+fastapi,3,setuptools<70
+fastapi,4,setuptools<70
+luigi,1,setuptools<70,test/server_test.py::MetricsHandlerTest::test_get
+luigi,2,setuptools<70
+PySnooper,2,six
+sanic,1,setuptools<70
+sanic,3,setuptools<70
+fastapi,5,setuptools<70

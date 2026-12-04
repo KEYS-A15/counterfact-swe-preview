@@ -1,0 +1,39 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index fc6f832..d435c2e 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -658,16 +658,13 @@ def one(iterable, too_short=None, too_long=None):
+     iterator = iter(iterable)
+     for first in iterator:
+         for second in iterator:
+-            if too_long is not None:
+-                raise too_long
+-            raise ValueError(
++            msg = (
+                 f'Expected exactly one item in iterable, but got {first!r}, '
+                 f'{second!r}, and perhaps more.'
+             )
++            raise too_long or ValueError(msg)
+         return first
+-    if too_short is not None:
+-        raise too_short
+-    raise ValueError('too few items in iterable (expected 1)')
++    raise too_short or ValueError('too few items in iterable (expected 1)')
+ 
+ 
+ def raise_(exception, *args):
+@@ -3684,12 +3681,11 @@ def only(iterable, default=None, too_long=None):
+     iterator = iter(iterable)
+     for first in iterator:
+         for second in iterator:
+-            if too_long is not None:
+-                raise too_long
+-            raise ValueError(
++            msg = (
+                 f'Expected exactly one item in iterable, but got {first!r}, '
+                 f'{second!r}, and perhaps more.'
+             )
++            raise too_long or ValueError(msg)
+         return first
+     return default
+ 

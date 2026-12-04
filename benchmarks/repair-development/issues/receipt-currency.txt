@@ -1,0 +1,1 @@
+Add an optional keyword-only currency prefix to receipt_line, defaulting to an empty string. Put it directly before the total's amount and preserve the existing label, two decimal places, and default output.

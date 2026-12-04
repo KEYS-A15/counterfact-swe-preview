@@ -1,0 +1,384 @@
+diff --git a/src/cachetools/__init__.py b/src/cachetools/__init__.py
+index dcf49b2..14bc558 100644
+--- a/src/cachetools/__init__.py
++++ b/src/cachetools/__init__.py
+@@ -615,163 +615,64 @@ class TLRUCache(_TimedCache):
+         return value
+ 
+ 
+-_CacheInfo = collections.namedtuple(
+-    "CacheInfo", ["hits", "misses", "maxsize", "currsize"]
+-)
+-
+-
+-def cached(cache, key=keys.hashkey, lock=None, info=False):
++def cached(cache, key=keys.hashkey, lock=None):
+     """Decorator to wrap a function with a memoizing callable that saves
+     results in a cache.
+ 
+     """
+ 
+     def decorator(func):
+-        if info:
+-            hits = misses = 0
+-
+-            if isinstance(cache, Cache):
+-
+-                def getinfo():
+-                    nonlocal hits, misses
+-                    return _CacheInfo(hits, misses, cache.maxsize, cache.currsize)
++        if cache is None:
+ 
+-            elif isinstance(cache, collections.abc.Mapping):
++            def wrapper(*args, **kwargs):
++                return func(*args, **kwargs)
+ 
+-                def getinfo():
+-                    nonlocal hits, misses
+-                    return _CacheInfo(hits, misses, None, len(cache))
++            def clear():
++                pass
+ 
+-            else:
+-
+-                def getinfo():
+-                    nonlocal hits, misses
+-                    return _CacheInfo(hits, misses, 0, 0)
+-
+-            if cache is None:
+-
+-                def wrapper(*args, **kwargs):
+-                    nonlocal misses
+-                    misses += 1
+-                    return func(*args, **kwargs)
+-
+-                def cache_clear():
+-                    nonlocal hits, misses
+-                    hits = misses = 0
+-
+-                cache_info = getinfo
+-
+-            elif lock is None:
+-
+-                def wrapper(*args, **kwargs):
+-                    nonlocal hits, misses
+-                    k = key(*args, **kwargs)
+-                    try:
+-                        result = cache[k]
+-                        hits += 1
+-                        return result
+-                    except KeyError:
+-                        misses += 1
+-                    v = func(*args, **kwargs)
+-                    try:
+-                        cache[k] = v
+-                    except ValueError:
+-                        pass  # value too large
+-                    return v
+-
+-                def cache_clear():
+-                    nonlocal hits, misses
+-                    cache.clear()
+-                    hits = misses = 0
++        elif lock is None:
+ 
+-                cache_info = getinfo
+-
+-            else:
++            def wrapper(*args, **kwargs):
++                k = key(*args, **kwargs)
++                try:
++                    return cache[k]
++                except KeyError:
++                    pass  # key not found
++                v = func(*args, **kwargs)
++                try:
++                    cache[k] = v
++                except ValueError:
++                    pass  # value too large
++                return v
+ 
+-                def wrapper(*args, **kwargs):
+-                    nonlocal hits, misses
+-                    k = key(*args, **kwargs)
+-                    try:
+-                        with lock:
+-                            result = cache[k]
+-                            hits += 1
+-                            return result
+-                    except KeyError:
+-                        with lock:
+-                            misses += 1
+-                    v = func(*args, **kwargs)
+-                    # in case of a race, prefer the item already in the cache
+-                    try:
+-                        with lock:
+-                            return cache.setdefault(k, v)
+-                    except ValueError:
+-                        return v  # value too large
+-
+-                def cache_clear():
+-                    nonlocal hits, misses
+-                    with lock:
+-                        cache.clear()
+-                        hits = misses = 0
+-
+-                def cache_info():
+-                    with lock:
+-                        return getinfo()
++            def clear():
++                cache.clear()
+ 
+         else:
+-            if cache is None:
+-
+-                def wrapper(*args, **kwargs):
+-                    return func(*args, **kwargs)
+-
+-                def cache_clear():
+-                    pass
+ 
+-            elif lock is None:
+-
+-                def wrapper(*args, **kwargs):
+-                    k = key(*args, **kwargs)
+-                    try:
++            def wrapper(*args, **kwargs):
++                k = key(*args, **kwargs)
++                try:
++                    with lock:
+                         return cache[k]
+-                    except KeyError:
+-                        pass  # key not found
+-                    v = func(*args, **kwargs)
+-                    try:
+-                        cache[k] = v
+-                    except ValueError:
+-                        pass  # value too large
+-                    return v
+-
+-                def cache_clear():
+-                    cache.clear()
+-
+-            else:
+-
+-                def wrapper(*args, **kwargs):
+-                    k = key(*args, **kwargs)
+-                    try:
+-                        with lock:
+-                            return cache[k]
+-                    except KeyError:
+-                        pass  # key not found
+-                    v = func(*args, **kwargs)
+-                    # in case of a race, prefer the item already in the cache
+-                    try:
+-                        with lock:
+-                            return cache.setdefault(k, v)
+-                    except ValueError:
+-                        return v  # value too large
+-
+-                def cache_clear():
++                except KeyError:
++                    pass  # key not found
++                v = func(*args, **kwargs)
++                # in case of a race, prefer the item already in the cache
++                try:
+                     with lock:
+-                        cache.clear()
++                        return cache.setdefault(k, v)
++                except ValueError:
++                    return v  # value too large
+ 
+-            cache_info = None
++            def clear():
++                with lock:
++                    cache.clear()
+ 
+         wrapper.cache = cache
+         wrapper.cache_key = key
+         wrapper.cache_lock = lock
+-        wrapper.cache_clear = cache_clear
+-        wrapper.cache_info = cache_info
++        wrapper.cache_clear = clear
+ 
+         return functools.update_wrapper(wrapper, func)
+ 
+diff --git a/src/cachetools/func.py b/src/cachetools/func.py
+index 0c09a60..4366eaa 100644
+--- a/src/cachetools/func.py
++++ b/src/cachetools/func.py
+@@ -2,6 +2,8 @@
+ 
+ __all__ = ("fifo_cache", "lfu_cache", "lru_cache", "mru_cache", "rr_cache", "ttl_cache")
+ 
++import collections
++import functools
+ import math
+ import random
+ import time
+@@ -12,10 +14,24 @@ except ImportError:  # pragma: no cover
+     from dummy_threading import RLock
+ 
+ from . import FIFOCache, LFUCache, LRUCache, MRUCache, RRCache, TTLCache
+-from . import cached
+ from . import keys
+ 
+ 
++_CacheInfo = collections.namedtuple(
++    "CacheInfo", ["hits", "misses", "maxsize", "currsize"]
++)
++
++
++class _UnboundCache(dict):
++    @property
++    def maxsize(self):
++        return None
++
++    @property
++    def currsize(self):
++        return len(self)
++
++
+ class _UnboundTTLCache(TTLCache):
+     def __init__(self, ttl, timer):
+         TTLCache.__init__(self, math.inf, ttl, timer)
+@@ -25,11 +41,50 @@ class _UnboundTTLCache(TTLCache):
+         return None
+ 
+ 
+-def _cache(cache, maxsize, typed):
++def _cache(cache, typed):
++    maxsize = cache.maxsize
++
+     def decorator(func):
+         key = keys.typedkey if typed else keys.hashkey
+-        wrapper = cached(cache=cache, key=key, lock=RLock(), info=True)(func)
++        hits = misses = 0
++        lock = RLock()
++
++        def wrapper(*args, **kwargs):
++            nonlocal hits, misses
++            k = key(*args, **kwargs)
++            with lock:
++                try:
++                    v = cache[k]
++                    hits += 1
++                    return v
++                except KeyError:
++                    misses += 1
++            v = func(*args, **kwargs)
++            # in case of a race, prefer the item already in the cache
++            try:
++                with lock:
++                    return cache.setdefault(k, v)
++            except ValueError:
++                return v  # value too large
++
++        def cache_info():
++            with lock:
++                maxsize = cache.maxsize
++                currsize = cache.currsize
++            return _CacheInfo(hits, misses, maxsize, currsize)
++
++        def cache_clear():
++            nonlocal hits, misses
++            with lock:
++                try:
++                    cache.clear()
++                finally:
++                    hits = misses = 0
++
++        wrapper.cache_info = cache_info
++        wrapper.cache_clear = cache_clear
+         wrapper.cache_parameters = lambda: {"maxsize": maxsize, "typed": typed}
++        functools.update_wrapper(wrapper, func)
+         return wrapper
+ 
+     return decorator
+@@ -42,11 +97,11 @@ def fifo_cache(maxsize=128, typed=False):
+ 
+     """
+     if maxsize is None:
+-        return _cache({}, None, typed)
++        return _cache(_UnboundCache(), typed)
+     elif callable(maxsize):
+-        return _cache(FIFOCache(128), 128, typed)(maxsize)
++        return _cache(FIFOCache(128), typed)(maxsize)
+     else:
+-        return _cache(FIFOCache(maxsize), maxsize, typed)
++        return _cache(FIFOCache(maxsize), typed)
+ 
+ 
+ def lfu_cache(maxsize=128, typed=False):
+@@ -56,11 +111,11 @@ def lfu_cache(maxsize=128, typed=False):
+ 
+     """
+     if maxsize is None:
+-        return _cache({}, None, typed)
++        return _cache(_UnboundCache(), typed)
+     elif callable(maxsize):
+-        return _cache(LFUCache(128), 128, typed)(maxsize)
++        return _cache(LFUCache(128), typed)(maxsize)
+     else:
+-        return _cache(LFUCache(maxsize), maxsize, typed)
++        return _cache(LFUCache(maxsize), typed)
+ 
+ 
+ def lru_cache(maxsize=128, typed=False):
+@@ -70,11 +125,11 @@ def lru_cache(maxsize=128, typed=False):
+ 
+     """
+     if maxsize is None:
+-        return _cache({}, None, typed)
++        return _cache(_UnboundCache(), typed)
+     elif callable(maxsize):
+-        return _cache(LRUCache(128), 128, typed)(maxsize)
++        return _cache(LRUCache(128), typed)(maxsize)
+     else:
+-        return _cache(LRUCache(maxsize), maxsize, typed)
++        return _cache(LRUCache(maxsize), typed)
+ 
+ 
+ def mru_cache(maxsize=128, typed=False):
+@@ -83,11 +138,11 @@ def mru_cache(maxsize=128, typed=False):
+     algorithm.
+     """
+     if maxsize is None:
+-        return _cache({}, None, typed)
++        return _cache(_UnboundCache(), typed)
+     elif callable(maxsize):
+-        return _cache(MRUCache(128), 128, typed)(maxsize)
++        return _cache(MRUCache(128), typed)(maxsize)
+     else:
+-        return _cache(MRUCache(maxsize), maxsize, typed)
++        return _cache(MRUCache(maxsize), typed)
+ 
+ 
+ def rr_cache(maxsize=128, choice=random.choice, typed=False):
+@@ -97,11 +152,11 @@ def rr_cache(maxsize=128, choice=random.choice, typed=False):
+ 
+     """
+     if maxsize is None:
+-        return _cache({}, None, typed)
++        return _cache(_UnboundCache(), typed)
+     elif callable(maxsize):
+-        return _cache(RRCache(128, choice), 128, typed)(maxsize)
++        return _cache(RRCache(128, choice), typed)(maxsize)
+     else:
+-        return _cache(RRCache(maxsize, choice), maxsize, typed)
++        return _cache(RRCache(maxsize, choice), typed)
+ 
+ 
+ def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):
+@@ -110,8 +165,8 @@ def ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):
+     algorithm with a per-item time-to-live (TTL) value.
+     """
+     if maxsize is None:
+-        return _cache(_UnboundTTLCache(ttl, timer), None, typed)
++        return _cache(_UnboundTTLCache(ttl, timer), typed)
+     elif callable(maxsize):
+-        return _cache(TTLCache(128, ttl, timer), 128, typed)(maxsize)
++        return _cache(TTLCache(128, ttl, timer), typed)(maxsize)
+     else:
+-        return _cache(TTLCache(maxsize, ttl, timer), maxsize, typed)
++        return _cache(TTLCache(maxsize, ttl, timer), typed)

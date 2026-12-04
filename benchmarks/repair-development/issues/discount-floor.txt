@@ -1,0 +1,1 @@
+Cap the discounted total at zero when a discount exceeds the subtotal. Keep ordinary subtraction unchanged. Checkout and receipts should reflect the same total.

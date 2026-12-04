@@ -1,0 +1,22 @@
+diff --git a/src/humanize/number.py b/src/humanize/number.py
+index 77475e3..08f0cd8 100644
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -126,7 +126,7 @@ def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
+         ndigits (int, None): Digits of precision for rounding after the decimal point.
+ 
+     Returns:
+-        str: String containing commas every three digits.
++        str: string containing commas every three digits.
+     """
+     sep = thousands_separator()
+     try:
+@@ -137,7 +137,7 @@ def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
+     except (TypeError, ValueError):
+         return str(value)
+ 
+-    if ndigits is not None:
++    if ndigits:
+         orig = "{0:.{1}f}".format(value, ndigits)
+     else:
+         orig = str(value)

@@ -1,0 +1,46 @@
+version = 1
+
+[[cases]]
+id = "boltons-bytes2human-boundary-regression"
+repository = "../worktrees/boltons"
+revision = "766b5547392fe8d54c1e000098499dc556bb5cb7"
+diff = "../patches/boltons-bytes2human-boundary-regression.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "--collect-only", "-q"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-singularize-double-s-regression"
+repository = "../worktrees/boltons"
+revision = "1e61524a798ea73632029a013a7686036d5c126f"
+diff = "../patches/boltons-singularize-double-s-regression.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "--collect-only", "-q"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-expired-overwrite-regression"
+repository = "../worktrees/cachetools"
+revision = "fcbb0de97fc09de646d2e210def765d07dee66e8"
+diff = "../patches/cachetools-expired-overwrite-regression.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "--collect-only", "-q"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-falsy-exception-regression"
+repository = "../worktrees/more-itertools"
+revision = "def2dabea858b6ecb84ee0c52e6e07929f2c409c"
+diff = "../patches/more-itertools-falsy-exception-regression.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "--collect-only", "-q"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-negative-sliced-regression"
+repository = "../worktrees/more-itertools"
+revision = "958990e22c4ab6daf434d89cf2b86d7a4a7a9e3c"
+diff = "../patches/more-itertools-negative-sliced-regression.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "--collect-only", "-q"]
+timeout_seconds = 300

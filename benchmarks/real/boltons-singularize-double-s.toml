@@ -1,0 +1,10 @@
+version = 1
+
+[[cases]]
+id = "boltons-singularize-double-s-regression"
+repository = "../worktrees/boltons"
+revision = "1e61524a798ea73632029a013a7686036d5c126f"
+diff = "../patches/boltons-singularize-double-s-regression.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "--collect-only", "-q"]
+timeout_seconds = 300

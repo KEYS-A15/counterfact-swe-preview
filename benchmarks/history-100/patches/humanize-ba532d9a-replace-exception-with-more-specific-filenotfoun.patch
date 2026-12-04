@@ -1,0 +1,22 @@
+diff --git a/src/humanize/i18n.py b/src/humanize/i18n.py
+index 5308a13..1d30d50 100644
+--- a/src/humanize/i18n.py
++++ b/src/humanize/i18n.py
+@@ -71,7 +71,7 @@ def activate(
+         dict: Translations.
+ 
+     Raises:
+-        FileNotFoundError: If humanize cannot find the locale folder.
++        Exception: If humanize cannot find the locale folder.
+     """
+     if locale is None or locale.startswith("en"):
+         _CURRENT.locale = None
+@@ -85,7 +85,7 @@ def activate(
+             "Humanize cannot determinate the default location of the 'locale' folder. "
+             "You need to pass the path explicitly."
+         )
+-        raise FileNotFoundError(msg)
++        raise Exception(msg)
+     if locale not in _TRANSLATIONS:
+         translation = gettext_module.translation("humanize", path, [locale])
+         _TRANSLATIONS[locale] = translation

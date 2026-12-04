@@ -1,0 +1,42 @@
+diff --git a/cachetools/lfu.py b/cachetools/lfu.py
+index 894a326..17c2b9d 100644
+--- a/cachetools/lfu.py
++++ b/cachetools/lfu.py
+@@ -12,8 +12,7 @@ class LFUCache(Cache):
+ 
+     def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+         value = cache_getitem(self, key)
+-        if key in self:  # __missing__ may not store item
+-            self.__counter[key] -= 1
++        self.__counter[key] -= 1
+         return value
+ 
+     def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):
+diff --git a/cachetools/lru.py b/cachetools/lru.py
+index 33749d1..2508e5d 100644
+--- a/cachetools/lru.py
++++ b/cachetools/lru.py
+@@ -12,8 +12,7 @@ class LRUCache(Cache):
+ 
+     def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+         value = cache_getitem(self, key)
+-        if key in self:  # __missing__ may not store item
+-            self.__update(key)
++        self.__update(key)
+         return value
+ 
+     def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):
+diff --git a/cachetools/mru.py b/cachetools/mru.py
+index 41e2aa1..92b8e76 100644
+--- a/cachetools/mru.py
++++ b/cachetools/mru.py
+@@ -12,8 +12,7 @@ class MRUCache(Cache):
+ 
+     def __getitem__(self, key, cache_getitem=Cache.__getitem__):
+         value = cache_getitem(self, key)
+-        if key in self:  # __missing__ may not store item
+-            self.__update(key)
++        self.__update(key)
+         return value
+ 
+     def __setitem__(self, key, value, cache_setitem=Cache.__setitem__):

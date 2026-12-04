@@ -1,0 +1,5 @@
+project,bug_id,stage,reason,replacement
+PySnooper,3,fixed_revision_validation,fixed regression file fails under available Python 3.8.20,sanic-3
+PySnooper,1,reverse_patch_validation,Python 2 encoding regression does not fail under the corpus Python 3.8 runtime,fastapi-4
+sanic,2,reverse_patch_validation,regression assertion is bypassed when the historical environment installs uvloop,fastapi-5
+sanic,4,replacement_validation,historical environment lacks a compatible requests-async runtime,fastapi-5

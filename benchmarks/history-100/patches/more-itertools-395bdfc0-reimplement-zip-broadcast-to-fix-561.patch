@@ -1,0 +1,74 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index e0a17a4..db62271 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -4102,42 +4102,40 @@ def zip_broadcast(*objects, scalar_types=(str, bytes), strict=False):
+     different lengths.
+ 
+     """
+-    def is_scalar(obj):
+-        if scalar_types and isinstance(obj, scalar_types):
+-            return True
+-        try:
+-            iter(obj)
+-        except TypeError:
+-            return True
+-        else:
+-            return False
++    if not objects:
++        return
+ 
+     iterables = []
+-    formatters = []
+-
++    all_scalar = True
+     for obj in objects:
+-        if is_scalar(obj):
+-            # The double-lambda syntax is necessary to create a closure.
+-            formatters.append((lambda x: lambda _: x)(obj))
+-        else:
+-            formatters.append(itemgetter(len(iterables)))
+-            iterables.append(obj)
+-
+-    if not iterables:
+-        if not objects:
+-            return
++        # If the object is one of our scalar types, turn it into an iterable
++        # by wrapping it with itertools.repeat
++        if scalar_types and isinstance(obj, scalar_types):
++            iterables.append((repeat(obj), False))
++        # Otherwise, test to see whether the object is iterable.
++        # If it is, collect it. If it's not, treat it as a scalar.
+         else:
+-            yield tuple(objects)
+-            return
++            try:
++                iterables.append((iter(obj), True))
++            except TypeError:
++                iterables.append((repeat(obj), False))
++            else:
++                all_scalar = False
+ 
+-    # Avoid deprecation warning.
+-    if hexversion >= 0x30A00A6:
+-        _zip = partial(zip, strict=strict)
++    # If all the objects were scalar, we just emit them as a tuple.
++    # Otherwise we zip the collected iterable objects.
++    if all_scalar:
++        yield tuple(objects)
+     else:
+-        _zip = zip_equal if strict else zip
++        yield from zip(*(it for it, is_it in iterables))
++
++        # For strict mode, we ensure that all the iterable objects have been
++        # exhausted.
++        if strict:
++            for it, is_it in filter(itemgetter(1), iterables):
++                if next(it, _marker) is not _marker:
++                    raise UnequalIterablesError
+ 
+-    for values in _zip(*iterables):
+-        yield tuple(f(values) for f in formatters)
+ 
+ def unique_in_window(iterable, n, key=None):
+     """Yield the items from *iterable* that haven't been seen recently.

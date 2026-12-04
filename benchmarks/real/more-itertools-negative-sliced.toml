@@ -1,0 +1,10 @@
+version = 1
+
+[[cases]]
+id = "more-itertools-negative-sliced-regression"
+repository = "../worktrees/more-itertools"
+revision = "958990e22c4ab6daf434d89cf2b86d7a4a7a9e3c"
+diff = "../patches/more-itertools-negative-sliced-regression.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "--collect-only", "-q"]
+timeout_seconds = 300

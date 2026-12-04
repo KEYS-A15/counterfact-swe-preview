@@ -1,0 +1,271 @@
+# Frozen replication cohort. These cases are disjoint from cases.toml.
+version = 1
+
+[[cases]]
+id = "boltons-backoff-unit-factor"
+repository = "../worktrees/boltons"
+fix = "ead236e278ca0466bf468de746b5960fb12d7e5b"
+path = "boltons/iterutils.py"
+function = "backoff_iter"
+issue = "When count is omitted and factor is 1, yield the single value if start and stop are equal. If the bounds differ, raise ValueError. Preserve finite runs with an explicit count."
+seed_from = "        count = 1 + math.ceil(math.log(stop/denom, factor))\n        count = count if start else count + 1"
+seed_to = "        if factor == 1.0 and start == stop:\n            count = 1\n        else:\n            count = 1 + math.ceil(math.log(stop/denom, factor))\n            count = count if start else count + 1"
+prelude = """
+import math
+import random
+"""
+visible = '''
+import pytest
+from target import backoff_iter
+
+
+def test_requirement():
+    with pytest.raises(ValueError):
+        list(backoff_iter(1, 3, factor=1))
+'''
+oracle = '''
+import pytest
+from target import backoff_iter
+
+
+def test_requirement():
+    with pytest.raises(ValueError):
+        list(backoff_iter(2, 5, factor=1))
+    assert list(backoff_iter(4, 4, factor=1)) == [4.0]
+    assert list(backoff_iter(1, 4, count=3, factor=1)) == [1.0, 1.0, 1.0]
+    assert list(backoff_iter(1, 4)) == [1.0, 2.0, 4.0]
+'''
+
+[[cases]]
+id = "humanize-fractional-whole"
+repository = "../worktrees/humanize"
+fix = "08cf2c3026cfd7c553e397e1d91ea069eb2a4978"
+path = "src/humanize/number.py"
+function = "fractional"
+issue = "Render zero and fractions that round to a whole number as integers. Preserve ordinary mixed fractions and negative signs."
+seed_from = "if whole_number and not numerator and denominator == 1:"
+seed_to = "if not numerator and denominator == 1:"
+prelude = """
+from __future__ import annotations
+"""
+helpers = ["_format_not_finite"]
+visible = '''
+from target import fractional
+
+
+def test_requirement():
+    assert fractional(2.9999999) == '3'
+'''
+oracle = '''
+from target import fractional
+
+
+def test_requirement():
+    assert fractional(-2.9999999) == '-3'
+    assert fractional(0) == '0'
+    assert fractional(-1.25) == '-1 1/4'
+    assert fractional(1.5) == '1 1/2'
+'''
+
+[[cases]]
+id = "more-itertools-negative-count"
+repository = "../worktrees/more-itertools"
+fix = "adeda34bd11ff636f5f19238cf422a73e1455483"
+path = "more_itertools/more.py"
+function = "exactly_n"
+issue = "Return False for any negative target count, including with a custom predicate. Preserve the result for zero and positive counts."
+seed_from = "    return ilen(islice(filter(predicate, iterable), n + 1)) == n"
+seed_to = "    if n < 0 and predicate is bool:\n        return False\n    return ilen(islice(filter(predicate, iterable), n + 1)) == n"
+prelude = """
+from itertools import compress, islice, repeat
+"""
+helpers = ["ilen"]
+visible = '''
+from target import exactly_n
+
+
+def test_requirement():
+    assert exactly_n([2, 4], -2, lambda value: value % 2 == 0) is False
+'''
+oracle = '''
+from target import exactly_n
+
+
+def test_requirement():
+    assert exactly_n(iter([5]), -9, lambda value: value > 3) is False
+    assert exactly_n([], -3) is False
+    assert exactly_n([0], 0) is True
+    assert exactly_n([1, 2, 3], 2, lambda value: value > 1) is True
+'''
+
+[[cases]]
+id = "boltons-keep-double-s"
+repository = "../worktrees/boltons"
+fix = "1e61524a798ea73632029a013a7686036d5c126f"
+path = "boltons/strutils.py"
+function = "singularize"
+issue = "Words ending in double s are already singular and should keep their spelling and case. Continue singularizing real plurals ending in sses."
+seed_from = "    else:\n        singular = word[:-1]"
+seed_to = "    elif word.endswith('ss') and orig_word.islower():\n        return orig_word\n    else:\n        singular = word[:-1]"
+prelude = """
+_IRR_S2P = {'child': 'children', 'mouse': 'mice'}
+_IRR_P2S = {plural: singular for singular, plural in _IRR_S2P.items()}
+"""
+helpers = ["_match_case"]
+visible = '''
+from target import singularize
+
+
+def test_requirement():
+    assert singularize('Glass') == 'Glass'
+'''
+oracle = '''
+from target import singularize
+
+
+def test_requirement():
+    assert singularize('BOSS') == 'BOSS'
+    assert singularize('kiss') == 'kiss'
+    assert singularize('Glasses') == 'Glass'
+    assert singularize('children') == 'child'
+'''
+
+[[cases]]
+id = "humanize-rounded-size-rollover"
+repository = "../worktrees/humanize"
+fix = "823ad6096e1e5ba82ea876ce761fc2efebd76157"
+path = "src/humanize/filesize.py"
+function = "naturalsize"
+issue = "When display rounding reaches the next unit boundary, advance the suffix in decimal, binary, and GNU modes. Preserve ordinary values below a boundary."
+seed_from = "    space = \"\" if gnu else \" \""
+seed_to = "    if base == 1000 and exp < len(suffix) and abs(float(format % (abs_bytes / (base**exp)))) >= base:\n        exp += 1\n    space = \"\" if gnu else \" \""
+prelude = """
+from math import log
+
+_ = lambda text: text
+suffixes = {
+    'decimal': ('kB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB', 'RB', 'QB'),
+    'binary': ('KiB', 'MiB', 'GiB', 'TiB', 'PiB', 'EiB', 'ZiB', 'YiB', 'RiB', 'QiB'),
+    'gnu': 'KMGTPEZYRQ',
+}
+"""
+visible = '''
+from target import naturalsize
+
+
+def test_requirement():
+    assert naturalsize(1024**2 - 1, binary=True) == '1.0 MiB'
+'''
+oracle = '''
+from target import naturalsize
+
+
+def test_requirement():
+    assert naturalsize(-(1024**3 - 1), gnu=True) == '-1.0G'
+    assert naturalsize(999999) == '1.0 MB'
+    assert naturalsize(900000) == '900.0 kB'
+'''
+
+[[cases]]
+id = "more-itertools-product-arity"
+repository = "../worktrees/more-itertools"
+fix = "cf186b5de4797602fef76c3391da2d110b88a954"
+path = "more_itertools/more.py"
+function = "product_index"
+issue = "Accept one-shot iterators for the product element and its pools. Reject a different number of element components and pools with ValueError."
+seed_from = "if len(element) != len(args):"
+seed_to = "if hasattr(element, '__len__') and len(element) != len(args):"
+visible = '''
+import pytest
+from target import product_index
+
+
+def test_requirement():
+    with pytest.raises(ValueError):
+        product_index(iter([1]), [1], [2])
+'''
+oracle = '''
+import pytest
+from target import product_index
+
+
+def test_requirement():
+    with pytest.raises(ValueError):
+        product_index(iter([2, 3]), iter([2]))
+    assert product_index(iter([2, 4]), iter([1, 2]), iter([3, 4])) == 3
+    assert product_index((1, 3), [1, 2], [3, 4]) == 0
+'''
+
+[[cases]]
+id = "more-itertools-last-nonreversible"
+repository = "../worktrees/more-itertools"
+fix = "cca32949f12d473fd823e37a5530c30d2faa1332"
+path = "more_itertools/more.py"
+function = "last"
+issue = "An iterable may disable reverse iteration with __reversed__ = None. Still return its last item, even when a default is provided. Keep defaults for empty inputs."
+seed_from = "if hasattr(iterable, '__reversed__'):"
+seed_to = "if hasattr(iterable, '__reversed__') and (default is not _marker or getattr(iterable, '__reversed__', None)):"
+prelude = """
+from collections import deque
+from collections.abc import Sequence
+
+_marker = object()
+"""
+visible = '''
+from target import last
+
+
+def test_requirement():
+    class ForwardOnly:
+        __reversed__ = None
+
+        def __iter__(self):
+            return iter([2, 9])
+
+    assert last(ForwardOnly(), default=-1) == 9
+'''
+oracle = '''
+from target import last
+
+
+def test_requirement():
+    class ForwardOnly:
+        __reversed__ = None
+
+        def __iter__(self):
+            return iter(['a', 'b', 'c'])
+
+    assert last(ForwardOnly(), default='empty') == 'c'
+    assert last(ForwardOnly()) == 'c'
+    assert last(iter([]), default='empty') == 'empty'
+    assert last([1, 3]) == 3
+'''
+
+[[cases]]
+id = "more-itertools-random-product-one-shot"
+repository = "../worktrees/more-itertools"
+fix = "b0aa91efbb452eeb8ffa0447047519c6e84d5292"
+path = "more_itertools/recipes.py"
+function = "random_product"
+issue = "When repeat is greater than one, materialize each input pool once so one-shot iterators work alongside reusable iterables. Preserve the pool order."
+seed_from = "    pools = tuple(map(tuple, iterables * repeat))"
+seed_to = "    if len(iterables) == 1:\n        pools = tuple(map(tuple, iterables)) * repeat\n    else:\n        pools = tuple(map(tuple, iterables * repeat))"
+prelude = """
+from random import choice
+"""
+visible = '''
+from target import random_product
+
+
+def test_requirement():
+    assert random_product(iter([4]), [9], repeat=2) == (4, 9, 4, 9)
+'''
+oracle = '''
+from target import random_product
+
+
+def test_requirement():
+    assert random_product([7], iter([5]), iter([3]), repeat=3) == (7, 5, 3, 7, 5, 3, 7, 5, 3)
+    assert random_product(iter([2]), repeat=2) == (2, 2)
+    assert random_product([1], iter([8])) == (1, 8)
+'''

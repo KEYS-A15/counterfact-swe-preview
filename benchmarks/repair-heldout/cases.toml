@@ -1,0 +1,102 @@
+version = 1
+
+[[cases]]
+id = "boltons-split-zero"
+repository = "../worktrees/boltons"
+fix = "4aa77cddb5d06def130df6f09aefab4018fa487c"
+path = "boltons/iterutils.py"
+function = "split_iter"
+issue = "With maxsplit=0, yield one group containing the input items, including when the input is an iterator. Keep ordinary splitting behavior."
+seed_from = "yield [src]"
+seed_to = "yield list(src) if isinstance(src, list) else [src]"
+helpers = ["is_iterable","is_scalar"]
+visible = "from target import split_iter\n\n\ndef test_requirement():\n    assert list(split_iter(iter([1, 2]), maxsplit=0)) == [[1, 2]]\n"
+oracle = "from target import split_iter\n\n\ndef test_requirement():\n    assert list(split_iter((3, 4), maxsplit=0)) == [[3, 4]]\n    assert list(split_iter([], maxsplit=0)) == [[]]\n    assert list(split_iter([1, None, 2])) == [[1], [2]]\n"
+
+[[cases]]
+id = "boltons-byte-boundaries"
+repository = "../worktrees/boltons"
+fix = "766b5547392fe8d54c1e000098499dc556bb5cb7"
+path = "boltons/strutils.py"
+function = "bytes2human"
+issue = "Format exact powers of 1024 in the higher byte unit, including negative magnitudes. Preserve rounding below a boundary."
+seed_from = "if abs_bytes <= next_size:"
+seed_to = "if abs_bytes < next_size or (abs_bytes == next_size and next_size != 1024):"
+prelude = "_SIZE_SYMBOLS = ('B', 'K', 'M', 'G', 'T', 'P', 'E', 'Z', 'Y')\n_SIZE_BOUNDS = [(1024 ** i, sym) for i, sym in enumerate(_SIZE_SYMBOLS)]\n_SIZE_RANGES = list(zip(_SIZE_BOUNDS, _SIZE_BOUNDS[1:]))"
+visible = "from target import bytes2human\n\n\ndef test_requirement():\n    assert bytes2human(1024**2) == '1M'\n"
+oracle = "from target import bytes2human\n\n\ndef test_requirement():\n    assert bytes2human(-(1024**3)) == '-1G'\n    assert bytes2human(1024) == '1K'\n    assert bytes2human(1023) == '1023B'\n"
+
+[[cases]]
+id = "humanize-zero-precision"
+repository = "../worktrees/humanize"
+fix = "03863fed6c2ba02cfd13d5b1e0b161f680c7b966"
+path = "src/humanize/number.py"
+function = "intcomma"
+issue = "An explicit ndigits=0 must round numeric inputs to zero decimal places. Omitted precision must preserve the decimal part."
+seed_from = "if ndigits:"
+seed_to = "if ndigits or (ndigits == 0 and isinstance(value, (int, float)) and value >= 0):"
+prelude = "from __future__ import annotations\nimport re\n\nNumberOrString = int | float | str\nthousands_separator = lambda: ','"
+visible = "from target import intcomma\n\n\ndef test_requirement():\n    assert intcomma(-1234.75, 0) == '-1,235'\n"
+oracle = "from target import intcomma\n\n\ndef test_requirement():\n    assert intcomma(-999.75, ndigits=0) == '-1,000'\n    assert intcomma(1234.75, ndigits=0) == '1,235'\n    assert intcomma(1234.75) == '1,234.75'\n"
+
+[[cases]]
+id = "humanize-metric-zero"
+repository = "../worktrees/humanize"
+fix = "b1ee6875820839a59f1b6f4a5fedc7cad8883834"
+path = "src/humanize/number.py"
+function = "metric"
+issue = "Format zero at the requested precision, with or without a unit. Preserve the usual prefixes and spacing."
+seed_from = "exponent = int(math.floor(math.log10(abs(value))))"
+seed_to = "exponent = 0 if value == 0 and unit else int(math.floor(math.log10(abs(value))))"
+prelude = "from __future__ import annotations\nimport math"
+helpers = ["scientific"]
+visible = "from target import metric\n\n\ndef test_requirement():\n    assert metric(0) == '0.00'\n"
+oracle = "from target import metric\n\n\ndef test_requirement():\n    assert metric(0, precision=4) == '0.000'\n    assert metric(0, 'V') == '0.00 V'\n    assert metric(1200, 'V') == '1.20 kV'\n"
+
+[[cases]]
+id = "more-itertools-falsy-one"
+repository = "../worktrees/more-itertools"
+fix = "def2dabea858b6ecb84ee0c52e6e07929f2c409c"
+path = "more_itertools/more.py"
+function = "one"
+issue = "Raise exactly the caller's supplied exception for too few or too many items, even if it is falsy. Leave singleton results unchanged."
+seed_from = "raise too_long or ValueError(msg)"
+seed_to = "raise too_long if too_long is not None else ValueError(msg)"
+visible = "import pytest\nfrom target import one\n\n\ndef test_requirement():\n    class Falsy(ValueError):\n        def __bool__(self):\n            return False\n    error = Falsy('too short')\n    with pytest.raises(Falsy) as caught:\n        one([], too_short=error)\n    assert caught.value is error\n"
+oracle = "import pytest\nfrom target import one\n\n\ndef test_requirement():\n    class Falsy(RuntimeError):\n        def __bool__(self):\n            return False\n    for values, option in [([], 'too_short'), ([1, 2], 'too_long')]:\n        error = Falsy(option)\n        with pytest.raises(Falsy) as caught:\n            one(iter(values), **{option: error})\n        assert caught.value is error\n    assert one([42]) == 42\n"
+
+[[cases]]
+id = "more-itertools-split-before"
+repository = "../worktrees/more-itertools"
+fix = "2e81a562fbaccc996c19c069090a53f52ec894fe"
+path = "more_itertools/more.py"
+function = "split_before"
+issue = "An empty iterable should produce zero groups. Preserve splitting before items that match the predicate."
+seed_from = "    buf.append(item)\n    yield buf"
+seed_to = "    buf.append(item)\n    if buf or not isinstance(iterable, list):\n        yield buf"
+visible = "from target import split_before\n\n\ndef test_requirement():\n    assert list(split_before((), bool)) == []\n"
+oracle = "from target import split_before\n\n\ndef test_requirement():\n    assert list(split_before(iter(()), bool)) == []\n    assert list(split_before([], bool)) == []\n    assert list(split_before([1, 2, 1, 3], lambda n: n == 1)) == [[1, 2], [1, 3]]\n"
+
+[[cases]]
+id = "more-itertools-split-after"
+repository = "../worktrees/more-itertools"
+fix = "9245cd04c043d0d646497934df72549943d5f868"
+path = "more_itertools/more.py"
+function = "split_after"
+issue = "With a split limit, do not yield an empty trailing group when the final item matches. Keep a nonempty unsplit remainder."
+seed_from = "                yield list(it)"
+seed_to = "                tail = list(it)\n                if tail or isinstance(iterable, tuple):\n                    yield tail"
+visible = "from target import split_after\n\n\ndef test_requirement():\n    assert list(split_after((1, 2), lambda n: n == 2, maxsplit=1)) == [[1, 2]]\n"
+oracle = "from target import split_after\n\n\ndef test_requirement():\n    assert list(split_after((0,), lambda n: n == 0, maxsplit=1)) == [[0]]\n    assert list(split_after([1, 2, 3], lambda n: n == 1, maxsplit=1)) == [[1], [2, 3]]\n"
+
+[[cases]]
+id = "more-itertools-empty-interleave"
+repository = "../worktrees/more-itertools"
+fix = "f51a53bfd2fe9504063a33ef5f4a73e30d82d0e2"
+path = "more_itertools/more.py"
+function = "interleave_evenly"
+issue = "Interleaving an empty collection of iterables should yield nothing whether lengths are inferred or supplied. Keep ordinary interleaving."
+seed_from = "    if lengths is None:"
+seed_to = "    if not iterables and lengths is None:\n        return\n    if lengths is None:"
+visible = "from target import interleave_evenly\n\n\ndef test_requirement():\n    assert list(interleave_evenly([], lengths=[])) == []\n"
+oracle = "from target import interleave_evenly\n\n\ndef test_requirement():\n    assert list(interleave_evenly((), lengths=())) == []\n    assert list(interleave_evenly([])) == []\n    assert list(interleave_evenly([[1, 2], [3, 4]])) == [1, 3, 2, 4]\n"

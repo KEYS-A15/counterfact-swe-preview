@@ -1,0 +1,12 @@
+diff --git a/src/humanize/time.py b/src/humanize/time.py
+index 82a8042..303bed2 100644
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -256,7 +256,6 @@ def naturaldelta(
+ 
+         return _ngettext("1 year, %d day", "1 year, %d days", days) % days
+ 
+-    years = round(delta.days / 365)
+     return _ngettext("%d year", "%d years", years).replace("%d", "%s") % intcomma(years)
+ 
+ 

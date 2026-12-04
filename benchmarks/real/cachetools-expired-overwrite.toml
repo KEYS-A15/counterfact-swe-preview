@@ -1,0 +1,10 @@
+version = 1
+
+[[cases]]
+id = "cachetools-expired-overwrite-regression"
+repository = "../worktrees/cachetools"
+revision = "fcbb0de97fc09de646d2e210def765d07dee66e8"
+diff = "../patches/cachetools-expired-overwrite-regression.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "--collect-only", "-q"]
+timeout_seconds = 300

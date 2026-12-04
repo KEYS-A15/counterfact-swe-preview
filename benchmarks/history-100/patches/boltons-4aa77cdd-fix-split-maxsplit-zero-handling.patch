@@ -1,0 +1,13 @@
+diff --git a/boltons/iterutils.py b/boltons/iterutils.py
+index 4e7a37f..433eaf5 100644
+--- a/boltons/iterutils.py
++++ b/boltons/iterutils.py
+@@ -158,7 +158,7 @@ def split_iter(src, sep=None, maxsplit=None):
+     if maxsplit is not None:
+         maxsplit = int(maxsplit)
+         if maxsplit == 0:
+-            yield list(src)
++            yield [src]
+             return
+ 
+     if callable(sep):

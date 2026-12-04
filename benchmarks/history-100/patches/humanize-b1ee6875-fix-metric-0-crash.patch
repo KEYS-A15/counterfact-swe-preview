@@ -1,0 +1,13 @@
+diff --git a/src/humanize/number.py b/src/humanize/number.py
+index 372f932..0c71e82 100644
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -508,7 +508,7 @@ def metric(value: float, unit: str = "", precision: int = 3) -> str:
+     Returns:
+         str:
+     """
+-    exponent = int(math.floor(math.log10(abs(value)))) if value != 0 else 0
++    exponent = int(math.floor(math.log10(abs(value))))
+ 
+     if exponent >= 27 or exponent < -24:
+         return scientific(value, precision - 1) + unit

@@ -1,0 +1,7 @@
+--- a/shop/pricing.py
++++ b/shop/pricing.py
+@@ -3,3 +3,3 @@
+ 
+ def discounted_total(subtotal: float, discount: float) -> float:
+-    return subtotal - discount
++    return subtotal + discount

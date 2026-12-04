@@ -1,0 +1,13 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index b9a247d..7b4164d 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -147,8 +147,6 @@ def chunked(iterable, n, strict=False):
+     """
+     iterator = iter(partial(take, n, iter(iterable)), [])
+     if strict:
+-        if n is None:
+-            raise ValueError('n must not be None when using strict mode.')
+ 
+         def ret():
+             for chunk in iterator:

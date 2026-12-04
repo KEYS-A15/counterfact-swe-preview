@@ -1,0 +1,22 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index b393659..91ca300 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -3809,6 +3809,8 @@ def _sample_counted(population, k, counts, strict):
+         reservoir = []
+         for _ in range(k):
+             reservoir.append(feed(0))
++        if strict and len(reservoir) < k:
++            raise ValueError('Sample larger than population')
+ 
+         W = 1.0
+         while True:
+@@ -3817,8 +3819,6 @@ def _sample_counted(population, k, counts, strict):
+             element = feed(skip)
+             reservoir[randrange(k)] = element
+ 
+-    if strict and len(reservoir) < k:
+-        raise ValueError('Sample larger than population')
+     shuffle(reservoir)
+     return reservoir
+ 

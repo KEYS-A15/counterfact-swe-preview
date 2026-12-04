@@ -1,0 +1,7 @@
+project,stage,reason
+ansible,selection,legacy prerelease dependency stack adds installation risk without increasing project coverage enough for this 25-case phase
+keras,selection,heavy machine-learning runtime and native dependency stack is outside this phase's execution budget
+matplotlib,selection,official setup requires an in-place native extension build
+pandas,selection,official setup requires a forced in-place native extension build
+scrapy,selection,official setup requires external native packages and services
+spacy,selection,official setup requires an in-place native extension build

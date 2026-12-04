@@ -1,0 +1,15 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index f6f0f5e..428af4e 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -4098,8 +4098,8 @@ def zip_broadcast(*objects, scalar_types=(str, bytes), strict=False):
+     [('a', 0, 'x'), ('b', 0, 'y'), ('c', 0, 'z')]
+ 
+     If the *strict* keyword argument is ``True``, then
+-    ``ValueError`` (``UnequalIterablesError`` in python<3.10) will be raised if
+-    any of the iterables have different lengths.
++    ``UnequalIterablesError`` will be raised if any of the iterables have
++    different lengths.
+ 
+     """
+     def is_scalar(obj):

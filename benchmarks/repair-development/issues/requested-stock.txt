@@ -1,0 +1,1 @@
+Extend available(stock) with an optional requested quantity defaulting to one. Return true only when the requested quantity is positive and stock covers it. Preserve calls that pass only stock.

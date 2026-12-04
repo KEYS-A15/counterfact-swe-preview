@@ -1,0 +1,201 @@
+version = 1
+
+[[cases]]
+id = "bugsinpy-fastapi-1"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-fastapi-1"
+diff = "patches/bugsinpy-fastapi-1.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_jsonable_encoder.py"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_jsonable_encoder.py", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-fastapi-2"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-fastapi-2"
+diff = "patches/bugsinpy-fastapi-2.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_ws_router.py"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_ws_router.py", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-fastapi-3"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-fastapi-3"
+diff = "patches/bugsinpy-fastapi-3.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_serialize_response_model.py"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_serialize_response_model.py", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-fastapi-4"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-fastapi-4"
+diff = "patches/bugsinpy-fastapi-4.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_param_in_path_and_dependency.py"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_param_in_path_and_dependency.py", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-luigi-1"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-luigi-1"
+diff = "patches/bugsinpy-luigi-1.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "test/server_test.py::MetricsHandlerTest::test_get"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "test/server_test.py::MetricsHandlerTest::test_get", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-luigi-2"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-luigi-2"
+diff = "patches/bugsinpy-luigi-2.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "test/contrib/beam_dataflow_test.py"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "test/contrib/beam_dataflow_test.py", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-pysnooper-2"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-pysnooper-2"
+diff = "patches/bugsinpy-pysnooper-2.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==2.1.4", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_pysnooper.py"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==2.1.4", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_pysnooper.py", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-sanic-1"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-sanic-1"
+diff = "patches/bugsinpy-sanic-1.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_blueprints.py"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_blueprints.py", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-sanic-3"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-sanic-3"
+diff = "patches/bugsinpy-sanic-3.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_url_for.py"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_url_for.py", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-fastapi-5"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-fastapi-5"
+diff = "patches/bugsinpy-fastapi-5.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_filter_pydantic_sub_model.py"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_filter_pydantic_sub_model.py", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-black-1"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-black-1"
+diff = "patches/bugsinpy-black-1.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==2.1.4", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_black.py::BlackTestCase::test_works_in_mono_process_only_environment"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==2.1.4", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_black.py::BlackTestCase::test_works_in_mono_process_only_environment", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-cookiecutter-1"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-cookiecutter-1"
+diff = "patches/bugsinpy-cookiecutter-1.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "-o", "addopts=", "tests/test_generate_context.py"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "-o", "addopts=", "tests/test_generate_context.py", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-httpie-1"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-httpie-1"
+diff = "patches/bugsinpy-httpie-1.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==0.9.19", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_downloads.py::TestDownloadUtils::test_unique_filename"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==0.9.19", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_downloads.py::TestDownloadUtils::test_unique_filename", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-thefuck-1"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-thefuck-1"
+diff = "patches/bugsinpy-thefuck-1.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/rules/test_pip_unknown_command.py"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/rules/test_pip_unknown_command.py", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-tornado-1"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-tornado-1"
+diff = "patches/bugsinpy-tornado-1.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tornado/test/websocket_test.py"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tornado/test/websocket_test.py", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-tqdm-1"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-tqdm-1"
+diff = "patches/bugsinpy-tqdm-1.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tqdm/tests/tests_contrib.py"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tqdm/tests/tests_contrib.py", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-youtube-dl-1"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-youtube-dl-1"
+diff = "patches/bugsinpy-youtube-dl-1.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "test/test_utils.py"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "test/test_utils.py", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-black-2"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-black-2"
+diff = "patches/bugsinpy-black-2.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==2.1.4", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_black.py::BlackTestCase::test_fmtonoff4"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==2.1.4", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_black.py::BlackTestCase::test_fmtonoff4", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-cookiecutter-2"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-cookiecutter-2"
+diff = "patches/bugsinpy-cookiecutter-2.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "-o", "addopts=", "tests/test_hooks.py"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "-o", "addopts=", "tests/test_hooks.py", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-httpie-2"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-httpie-2"
+diff = "patches/bugsinpy-httpie-2.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_redirects.py::TestRedirects::test_max_redirects"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_redirects.py::TestRedirects::test_max_redirects", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-thefuck-2"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-thefuck-2"
+diff = "patches/bugsinpy-thefuck-2.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_utils.py"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_utils.py", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-tornado-2"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-tornado-2"
+diff = "patches/bugsinpy-tornado-2.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tornado/test/httpclient_test.py"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tornado/test/httpclient_test.py", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-tqdm-2"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-tqdm-2"
+diff = "patches/bugsinpy-tqdm-2.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tqdm/tests/tests_tqdm.py::test_format_meter"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tqdm/tests/tests_tqdm.py::test_format_meter", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-youtube-dl-2"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-youtube-dl-2"
+diff = "patches/bugsinpy-youtube-dl-2.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "test/test_InfoExtractor.py"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==1.3.1", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "test/test_InfoExtractor.py", "--collect-only"]
+timeout_seconds = 600
+
+[[cases]]
+id = "bugsinpy-black-3"
+repository = "../worktrees/bugsinpy/cases/bugsinpy-black-3"
+diff = "patches/bugsinpy-black-3.patch"
+test_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==2.1.4", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_black.py::BlackTestCase::test_invalid_config_return_code"]
+collect_command = ["uv", "run", "--python", "3.8", "--with", "pytest-testmon==2.1.4", "--with-requirements", "{repo}/.counterfact-bugsinpy-requirements.txt", "python", "-m", "pytest", "-q", "tests/test_black.py::BlackTestCase::test_invalid_config_return_code", "--collect-only"]
+timeout_seconds = 600

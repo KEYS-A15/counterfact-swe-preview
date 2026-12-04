@@ -1,0 +1,26 @@
+diff --git a/src/cachetools/__init__.py b/src/cachetools/__init__.py
+index 7d8b85d..03b6f25 100644
+--- a/src/cachetools/__init__.py
++++ b/src/cachetools/__init__.py
+@@ -663,10 +663,6 @@ def cached(cache, key=_defaultkey, lock=None):
+                 except ValueError:
+                     return v  # value too large
+ 
+-        wrapper.cache = cache
+-        wrapper.cache_key = key
+-        wrapper.cache_lock = lock
+-
+         return functools.update_wrapper(wrapper, func)
+ 
+     return decorator
+@@ -717,10 +713,6 @@ def cachedmethod(cache, key=_methodkey, lock=None):
+                 except ValueError:
+                     return v  # value too large
+ 
+-        wrapper.cache = cache
+-        wrapper.cache_key = key
+-        wrapper.cache_lock = lock
+-
+         return functools.update_wrapper(wrapper, method)
+ 
+     return decorator

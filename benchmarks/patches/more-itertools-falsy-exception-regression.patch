@@ -1,0 +1,23 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index fc6f832..d435c2e 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -661,3 +661 @@ def one(iterable, too_short=None, too_long=None):
+-            if too_long is not None:
+-                raise too_long
+-            raise ValueError(
++            msg = (
+@@ -666,0 +665 @@ def one(iterable, too_short=None, too_long=None):
++            raise too_long or ValueError(msg)
+@@ -668,3 +667 @@ def one(iterable, too_short=None, too_long=None):
+-    if too_short is not None:
+-        raise too_short
+-    raise ValueError('too few items in iterable (expected 1)')
++    raise too_short or ValueError('too few items in iterable (expected 1)')
+@@ -3687,3 +3684 @@ def only(iterable, default=None, too_long=None):
+-            if too_long is not None:
+-                raise too_long
+-            raise ValueError(
++            msg = (
+@@ -3692,0 +3688 @@ def only(iterable, default=None, too_long=None):
++            raise too_long or ValueError(msg)

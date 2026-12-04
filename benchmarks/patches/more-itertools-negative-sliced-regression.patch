@@ -1,0 +1,14 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 3e9d7cc..5607346 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1534,9 +1534,6 @@ def sliced(seq, n, strict=False):
+     For non-sliceable iterables, see :func:`chunked`.
+ 
+     """
+-    if n < 0:
+-        raise ValueError('n must be at least 0')
+-
+     iterator = takewhile(len, (seq[i : i + n] for i in count(0, n)))
+     if strict:
+ 

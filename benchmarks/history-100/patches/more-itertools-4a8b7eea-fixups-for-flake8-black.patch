@@ -1,0 +1,11 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 379f5f6..cf483fd 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -4428,4 +4428,4 @@ def partial_product(*args):
+             yield (*previous, current, *future)
+         previous.append(current)
+         current = future[0] if len(future) > 0 else None
+-        future = future[1:]
++        future = future[1:]
+\ No newline at end of file

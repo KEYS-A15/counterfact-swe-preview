@@ -1,0 +1,10 @@
+version = 1
+
+[[cases]]
+id = "more-itertools-falsy-exception-regression"
+repository = "../worktrees/more-itertools"
+revision = "def2dabea858b6ecb84ee0c52e6e07929f2c409c"
+diff = "../patches/more-itertools-falsy-exception-regression.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "--collect-only", "-q"]
+timeout_seconds = 300

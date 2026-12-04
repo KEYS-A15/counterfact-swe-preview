@@ -1,0 +1,31 @@
+diff --git a/src/humanize/i18n.py b/src/humanize/i18n.py
+index dd94c7a..3a1dac6 100644
+--- a/src/humanize/i18n.py
++++ b/src/humanize/i18n.py
+@@ -55,15 +55,14 @@ def get_translation() -> gettext_module.NullTranslations:
+ 
+ 
+ def activate(
+-    locale: str | None, path: str | os.PathLike[str] | None = None
++    locale: str, path: str | os.PathLike[str] | None = None
+ ) -> gettext_module.NullTranslations:
+     """Activate internationalisation.
+ 
+     Set `locale` as current locale. Search for locale in directory `path`.
+ 
+     Args:
+-        locale (str | None): Language name, e.g. `en_GB`. If `None`, defaults to no
+-            transaltion. Similar to calling ``deactivate()``.
++        locale (str): Language name, e.g. `en_GB`.
+         path (str | pathlib.Path): Path to search for locales.
+ 
+     Returns:
+@@ -72,7 +71,7 @@ def activate(
+     Raises:
+         Exception: If humanize cannot find the locale folder.
+     """
+-    if locale is None or locale.startswith("en"):
++    if locale.startswith("en_"):
+         _CURRENT.locale = None
+         return _TRANSLATIONS[None]
+ 

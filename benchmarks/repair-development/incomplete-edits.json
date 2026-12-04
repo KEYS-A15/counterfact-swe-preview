@@ -1,0 +1,17 @@
+{
+  "discount-floor": {
+    "path": "shop/pricing.py",
+    "old_text": "return subtotal - discount",
+    "new_text": "return max(subtotal - discount, 1)"
+  },
+  "requested-stock": {
+    "path": "shop/inventory.py",
+    "old_text": "def available(stock: int) -> bool:\n    return stock > 0",
+    "new_text": "def available(stock: int, requested: int = 1) -> bool:\n    return stock >= requested"
+  },
+  "receipt-currency": {
+    "path": "shop/report.py",
+    "old_text": "discount: float) -> str:\n    return f\"Total: {checkout_total",
+    "new_text": "discount: float, *, currency: str = \"\") -> str:\n    return f\"{currency}Total: {checkout_total"
+  }
+}

@@ -1,0 +1,10 @@
+version = 1
+
+[[cases]]
+id = "boltons-bytes2human-boundary-regression"
+repository = "../worktrees/boltons"
+revision = "766b5547392fe8d54c1e000098499dc556bb5cb7"
+diff = "../patches/boltons-bytes2human-boundary-regression.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "--collect-only", "-q"]
+timeout_seconds = 300

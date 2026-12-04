@@ -1,0 +1,116 @@
+diff --git a/boltons/listutils.py b/boltons/listutils.py
+index 9fbb4d6..d05d09d 100644
+--- a/boltons/listutils.py
++++ b/boltons/listutils.py
+@@ -114,8 +114,6 @@ class BarrelList(list):
+             if rel_idx < len_list:
+                 break
+             rel_idx -= len_list
+-        else:
+-            return None, None  # index >= len(self)
+         if rel_idx < 0:
+             return None, None
+         return list_idx, rel_idx
+@@ -139,13 +137,9 @@ class BarrelList(list):
+             self.lists[0].insert(index, item)
+             self._balance_list(0)
+         else:
+-            len_self = len(self)
+-            if index >= len_self:  # clamp to append, like list.insert
+-                list_idx, rel_idx = len(self.lists) - 1, len(self.lists[-1])
+-            elif index < -len_self:  # clamp to prepend, like list.insert
++            list_idx, rel_idx = self._translate_index(index)
++            if list_idx is None:
+                 list_idx, rel_idx = 0, 0
+-            else:
+-                list_idx, rel_idx = self._translate_index(index)
+             self.lists[list_idx].insert(rel_idx, item)
+             self._balance_list(list_idx)
+         return
+@@ -162,8 +156,6 @@ class BarrelList(list):
+             return self.lists[0].pop()
+         index = a and a[0]
+         if index == () or index is None or index == -1:
+-            while len(lists) > 1 and not lists[-1]:
+-                lists.pop()  # clean up empty tail sublists first
+             ret = lists[-1].pop()
+             if len(lists) > 1 and not lists[-1]:
+                 lists.pop()
+@@ -172,10 +164,7 @@ class BarrelList(list):
+             if list_idx is None:
+                 raise IndexError()
+             ret = lists[list_idx].pop(rel_idx)
+-            if len(lists) > 1 and not lists[list_idx]:
+-                del lists[list_idx]  # don't accumulate empty sublists
+-            else:
+-                self._balance_list(list_idx)
++            self._balance_list(list_idx)
+         return ret
+ 
+     def iter_slice(self, start, stop, step=None):
+diff --git a/boltons/setutils.py b/boltons/setutils.py
+index 37b4440..950b130 100644
+--- a/boltons/setutils.py
++++ b/boltons/setutils.py
+@@ -56,7 +56,6 @@ __all__ = ['IndexedSet', 'complement']
+ 
+ 
+ _COMPACTION_FACTOR = 8
+-_MAX_DEAD_INTERVALS = 384
+ 
+ # TODO: inherit from set()
+ # TODO: .discard_many(), .remove_many()
+@@ -144,7 +143,7 @@ class IndexedSet(MutableSet):
+         if not ii_map:
+             del items[:]
+             del ded[:]
+-        elif len(ded) > _MAX_DEAD_INTERVALS:
++        elif len(ded) > 384:
+             self._compact()
+         elif self._dead_index_count > (len(items) / _COMPACTION_FACTOR):
+             self._compact()
+@@ -203,19 +202,6 @@ class IndexedSet(MutableSet):
+             dints.insert(int_idx, cand_int)
+         return
+ 
+-    def _bulk_discard(self, to_remove):
+-        """Remove many items in a single O(n) pass.
+-
+-        Removing k scattered items via repeated :meth:`discard` triggers a
+-        full O(n) compaction every ``_MAX_DEAD_INTERVALS`` removals, i.e.
+-        O(n * k) overall. Rebuilding once keeps bulk updates linear.
+-        """
+-        self.item_list = [item for item in self.item_list
+-                          if item is not _MISSING and item not in to_remove]
+-        self.item_index_map = {item: i
+-                               for i, item in enumerate(self.item_list)}
+-        del self.dead_indices[:]
+-
+     # common operations (shared by set and list)
+     def __len__(self):
+         return len(self.item_index_map)
+@@ -369,22 +355,14 @@ class IndexedSet(MutableSet):
+ 
+     def intersection_update(self, *others):
+         "intersection_update(*others) -> discard self.difference(*others)"
+-        to_remove = self.difference(*others)
+-        if len(to_remove) > _MAX_DEAD_INTERVALS:
+-            self._bulk_discard(to_remove)
+-            return
+-        for val in to_remove:
++        for val in self.difference(*others):
+             self.discard(val)
+ 
+     def difference_update(self, *others):
+         "difference_update(*others) -> discard self.intersection(*others)"
+         if self in others:
+             self.clear()
+-        to_remove = self.intersection(*others)
+-        if len(to_remove) > _MAX_DEAD_INTERVALS:
+-            self._bulk_discard(to_remove)
+-            return
+-        for val in to_remove:
++        for val in self.intersection(*others):
+             self.discard(val)
+ 
+     def symmetric_difference_update(self, other):  # note singular 'other'

@@ -1,0 +1,901 @@
+version = 1
+
+[[cases]]
+id = "boltons-73e22c90-statsutils-finish-pearson-zero-denominator-revie"
+repository = "../worktrees/boltons"
+revision = "73e22c90de25aaae3e6aed57f7438ffe57349339"
+diff = "patches/boltons-73e22c90-statsutils-finish-pearson-zero-denominator-revie.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-85bd1ef1-require-custom-cache-classes-to-support-len"
+repository = "../worktrees/cachetools"
+revision = "85bd1ef1333d19f7f7586b3786a057c490064917"
+diff = "patches/cachetools-85bd1ef1-require-custom-cache-classes-to-support-len.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-392aef70-fix-naturaldelta-truncating-years-instead-of-rou"
+repository = "../worktrees/humanize"
+revision = "392aef707c0e74341ab4a51420984e9ea6b566c5"
+diff = "patches/humanize-392aef70-fix-naturaldelta-truncating-years-instead-of-rou.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-def2dabe-fix-one-only-dropping-a-falsy-user-supplied-exce"
+repository = "../worktrees/more-itertools"
+revision = "def2dabea858b6ecb84ee0c52e6e07929f2c409c"
+diff = "patches/more-itertools-def2dabe-fix-one-only-dropping-a-falsy-user-supplied-exce.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-e4eb59ff-strutils-make-the-yottabyte-suffix-reachable"
+repository = "../worktrees/boltons"
+revision = "e4eb59ff791c58100c935e6a39400bead540137d"
+diff = "patches/boltons-e4eb59ff-strutils-make-the-yottabyte-suffix-reachable.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-0031f65c-drop-support-for-cached-cache-none"
+repository = "../worktrees/cachetools"
+revision = "0031f65cc09d99b5c3c5dc9f4ce23e8daa32218c"
+diff = "patches/cachetools-0031f65c-drop-support-for-cached-cache-none.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-ca892b36-fix-intword-rounding-carry-for-very-large-number"
+repository = "../worktrees/humanize"
+revision = "ca892b368a535a79cc5e2181d052245b94fd6652"
+diff = "patches/humanize-ca892b36-fix-intword-rounding-carry-for-very-large-number.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-7847d432-don-t-mask-typeerror-raised-while-iterating-in-v"
+repository = "../worktrees/more-itertools"
+revision = "7847d4324a581da8d0919734a8e50b2a6573b780"
+diff = "patches/more-itertools-7847d432-don-t-mask-typeerror-raised-while-iterating-in-v.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-9cd212a8-jsonutils-preserve-reverse-iterator-encoding-and"
+repository = "../worktrees/boltons"
+revision = "9cd212a8a9cb43def9418baafaf853d46b6db0a1"
+diff = "patches/boltons-9cd212a8-jsonutils-preserve-reverse-iterator-encoding-and.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-614f09eb-fix-417-re-enable-pickling-of-objects-with-cache"
+repository = "../worktrees/cachetools"
+revision = "614f09ebb665cd353632de52bcd1cf26c646c53e"
+diff = "patches/cachetools-614f09eb-fix-417-re-enable-pickling-of-objects-with-cache.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-ffdf407f-support-general-iterables-in-natural-list-381"
+repository = "../worktrees/humanize"
+revision = "ffdf407fdfe1a5738159b989eb2df190ed780448"
+diff = "patches/humanize-ffdf407f-support-general-iterables-in-natural-list-381.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-0e6acdf9-raise-a-clear-valueerror-for-negative-n-in-chunk"
+repository = "../worktrees/more-itertools"
+revision = "0e6acdf9b60765ecf9634d6f5c132ac1bebc616b"
+diff = "patches/more-itertools-0e6acdf9-raise-a-clear-valueerror-for-negative-n-in-chunk.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-1cdc0e9d-statsutils-handle-zero-interquartile-range-in-hi"
+repository = "../worktrees/boltons"
+revision = "1cdc0e9d36f3eb32608f3b34885717697643e9b8"
+diff = "patches/boltons-1cdc0e9d-statsutils-handle-zero-interquartile-range-in-hi.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-39b6fe7f-drop-support-for-deprecated-cachedmethod-feature"
+repository = "../worktrees/cachetools"
+revision = "39b6fe7ff968cb4b9d9f142a518e056800caa40b"
+diff = "patches/cachetools-39b6fe7f-drop-support-for-deprecated-cachedmethod-feature.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-e46732ed-fix-metric-showing-an-extra-significant-digit-on"
+repository = "../worktrees/humanize"
+revision = "e46732ed235019682b7bfc6c44443e247b332e95"
+diff = "patches/humanize-e46732ed-fix-metric-showing-an-extra-significant-digit-on.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-d992be0d-fix-stability-in-running-min-and-running-max"
+repository = "../worktrees/more-itertools"
+revision = "d992be0de9383ddcaae3a24866a2d96b52132b07"
+diff = "patches/more-itertools-d992be0d-fix-stability-in-running-min-and-running-max.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-e00c10a8-setutils-listutils-streamline-bulk-removal-and-f"
+repository = "../worktrees/boltons"
+revision = "e00c10a809525027b8167fbb7ac233cfc25a01f5"
+diff = "patches/boltons-e00c10a8-setutils-listutils-streamline-bulk-removal-and-f.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-39b31bc9-fix-405-fix-cache-setitem-over-evicting-when-gro"
+repository = "../worktrees/cachetools"
+revision = "39b31bc9b63abe98497409945e9d382d8918c8fb"
+diff = "patches/cachetools-39b31bc9-fix-405-fix-cache-setitem-over-evicting-when-gro.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-984526c0-fix-intcomma-overflow-for-large-python-integers"
+repository = "../worktrees/humanize"
+revision = "984526c02448110a8392dde3f5e26096dfd7c729"
+diff = "patches/humanize-984526c0-fix-intcomma-overflow-for-large-python-integers.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-f51a53bf-fix-handle-empty-interleave-evenly-input"
+repository = "../worktrees/more-itertools"
+revision = "f51a53bfd2fe9504063a33ef5f4a73e30d82d0e2"
+diff = "patches/more-itertools-f51a53bf-fix-handle-empty-interleave-evenly-input.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-efff866a-mathutils-preserve-empty-bits-through-conversion"
+repository = "../worktrees/boltons"
+revision = "efff866a3b66fdafc817894390742e1d8bc025e5"
+diff = "patches/boltons-efff866a-mathutils-preserve-empty-bits-through-conversion.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-c0fdf6ab-fix-tlrucache-silently-keeping-stale-value-on-ex"
+repository = "../worktrees/cachetools"
+revision = "c0fdf6abab38040947d6fe2e38c507401d5e2350"
+diff = "patches/cachetools-c0fdf6ab-fix-tlrucache-silently-keeping-stale-value-on-ex.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-08cf2c30-fix-fractional-emitting-degenerate-output-when-t"
+repository = "../worktrees/humanize"
+revision = "08cf2c3026cfd7c553e397e1d91ea069eb2a4978"
+diff = "patches/humanize-08cf2c30-fix-fractional-emitting-degenerate-output-when-t.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-edb3346f-fix-empty-ranges-in-numeric-range-reversed"
+repository = "../worktrees/more-itertools"
+revision = "edb3346f835ca917efbfda5e2d6664ab952da369"
+diff = "patches/more-itertools-edb3346f-fix-empty-ranges-in-numeric-range-reversed.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-1a04b637-support-relative-seeking-in-binary-jsonl-streams"
+repository = "../worktrees/boltons"
+revision = "1a04b637900cf7e3f01186cf9f5b669224438990"
+diff = "patches/boltons-1a04b637-support-relative-seeking-in-binary-jsonl-streams.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-18e5930c-fix-218-fix-and-properly-document-cachedmethod-c"
+repository = "../worktrees/cachetools"
+revision = "18e5930ced2cf107c273b81d949dbab8ce3f48e1"
+diff = "patches/cachetools-18e5930c-fix-218-fix-and-properly-document-cachedmethod-c.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-823ad609-fix-naturalsize-rounding-rollover-at-unit-bounda"
+repository = "../worktrees/humanize"
+revision = "823ad6096e1e5ba82ea876ce761fc2efebd76157"
+diff = "patches/humanize-823ad609-fix-naturalsize-rounding-rollover-at-unit-bounda.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-be5793a5-two-fixes-for-repeat-with-iterator-arguments"
+repository = "../worktrees/more-itertools"
+revision = "be5793a55f58ee29521d8cbc9f14019f5833454e"
+diff = "patches/more-itertools-be5793a5-two-fixes-for-repeat-with-iterator-arguments.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-ec1ff9f6-fix-issupserset-typo-in-complementset-comparison"
+repository = "../worktrees/boltons"
+revision = "ec1ff9f6728f5f857402b294c218be731c62af5f"
+diff = "patches/boltons-ec1ff9f6-fix-issupserset-typo-in-complementset-comparison.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-57d2e481-fix-387-handle-obj-none-case-for-inspection-in-d"
+repository = "../worktrees/cachetools"
+revision = "57d2e4813d9801f97034559e22428bac6f7c6c9b"
+diff = "patches/cachetools-57d2e481-fix-387-handle-obj-none-case-for-inspection-in-d.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-7574e0cc-carry-metric-to-the-next-si-prefix-when-rounding"
+repository = "../worktrees/humanize"
+revision = "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4"
+diff = "patches/humanize-7574e0cc-carry-metric-to-the-next-si-prefix-when-rounding.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-06f31819-simplify-nth-combination-with-replacement-fix-in"
+repository = "../worktrees/more-itertools"
+revision = "06f31819121eb0620d3165fda73a44cbf71b140d"
+diff = "patches/more-itertools-06f31819-simplify-nth-combination-with-replacement-fix-in.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-c1c25da3-fix-off-by-one-in-bits-length-check"
+repository = "../worktrees/boltons"
+revision = "c1c25da365cf14878cf5317147e7a09b5d124df5"
+diff = "patches/boltons-c1c25da3-fix-off-by-one-in-bits-length-check.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-86352aed-fix-357-convert-cachedmethod-decorators-to-descr"
+repository = "../worktrees/cachetools"
+revision = "86352aed2bedb23aa0cc461a58e76bd667617eaa"
+diff = "patches/cachetools-86352aed-fix-357-convert-cachedmethod-decorators-to-descr.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-a47a89ea-fix-handle-tz-aware-datetimes-in-naturalday-and"
+repository = "../worktrees/humanize"
+revision = "a47a89ea9111a5eaba138c391e8a564134a15c60"
+diff = "patches/humanize-a47a89ea-fix-handle-tz-aware-datetimes-in-naturalday-and.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-def2d821-simplify-nth-permutation-fix-incorrect-exception"
+repository = "../worktrees/more-itertools"
+revision = "def2d821c0a15ede86578660e7dc48e44bad9579"
+diff = "patches/more-itertools-def2d821-simplify-nth-permutation-fix-incorrect-exception.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-f1034b07-jsonutils-fix-jsonliterator-nontermination-at-eo"
+repository = "../worktrees/boltons"
+revision = "f1034b07ddf71f4d9285134a47a4ade16fe40789"
+diff = "patches/boltons-f1034b07-jsonutils-fix-jsonliterator-nontermination-at-eo.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-c22fc7d1-fix-292-fix-205-fix-103-ttlcache-expire-returns"
+repository = "../worktrees/cachetools"
+revision = "c22fc7d1baeba5454f6bb5d10f89cffd71764dbe"
+diff = "patches/cachetools-c22fc7d1-fix-292-fix-205-fix-103-ttlcache-expire-returns.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-ba532d9a-replace-exception-with-more-specific-filenotfoun"
+repository = "../worktrees/humanize"
+revision = "ba532d9ae45d1da89f3687259324365dc187ebca"
+diff = "patches/humanize-ba532d9a-replace-exception-with-more-specific-filenotfoun.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-b0aa91ef-fix-random-product-as-well"
+repository = "../worktrees/more-itertools"
+revision = "b0aa91efbb452eeb8ffa0447047519c6e84d5292"
+diff = "patches/more-itertools-b0aa91ef-fix-random-product-as-well.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-eb659013-tableutils-fix-table-to-text-crashes-on-degenera"
+repository = "../worktrees/boltons"
+revision = "eb659013fbe4f355561fbead2116868366ba6e26"
+diff = "patches/boltons-eb659013-tableutils-fix-table-to-text-crashes-on-degenera.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-bb4b37cf-fix-292-fix-205-fix-103-ttlcache-expire-returns"
+repository = "../worktrees/cachetools"
+revision = "bb4b37cfc76ba42707db59a90220bf724393d263"
+diff = "patches/cachetools-bb4b37cf-fix-292-fix-205-fix-103-ttlcache-expire-returns.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-38c99686-fix-plural-form-for-intword-and-improve-performa"
+repository = "../worktrees/humanize"
+revision = "38c99686b9c9e211a3e27c5e1ad99bfdc8e82f04"
+diff = "patches/humanize-38c99686-fix-plural-form-for-intword-and-improve-performa.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-073d2342-fix-support-for-iterators-using-repeat"
+repository = "../worktrees/more-itertools"
+revision = "073d23421b60e05a99872e7b174902f4aa151f31"
+diff = "patches/more-itertools-073d2342-fix-support-for-iterators-using-repeat.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-99dec84c-fix-us-timezone-fold-handling"
+repository = "../worktrees/boltons"
+revision = "99dec84c99d02d8259093c0d520769b28d4d2aaf"
+diff = "patches/boltons-99dec84c-fix-us-timezone-fold-handling.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-ebff8410-fix-256-deprecate-mrucache-class"
+repository = "../worktrees/cachetools"
+revision = "ebff841006549d879c848bfa0b444a9b6a682b33"
+diff = "patches/cachetools-ebff8410-fix-256-deprecate-mrucache-class.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-11e62eee-fix-regression-in-naturalsize-for-float"
+repository = "../worktrees/humanize"
+revision = "11e62eeedb8990298c3612af82376dc2344d24f8"
+diff = "patches/humanize-11e62eee-fix-regression-in-naturalsize-for-float.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-adeda34b-fix-bug-for-negative-inputs-to-exactly-n-optimiz"
+repository = "../worktrees/more-itertools"
+revision = "adeda34bd11ff636f5f19238cf422a73e1455483"
+diff = "patches/more-itertools-adeda34b-fix-bug-for-negative-inputs-to-exactly-n-optimiz.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-ead236e2-fix-backoff-iter-with-factor-1-0-and-no-count-ra"
+repository = "../worktrees/boltons"
+revision = "ead236e278ca0466bf468de746b5960fb12d7e5b"
+diff = "patches/boltons-ead236e2-fix-backoff-iter-with-factor-1-0-and-no-count-ra.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-43596b23-fix-256-deprecate-mrucache-class"
+repository = "../worktrees/cachetools"
+revision = "43596b233710f6bc8bc0ac5dd73eff6ff7fbefe3"
+diff = "patches/cachetools-43596b23-fix-256-deprecate-mrucache-class.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-6fdd7ac8-allow-i18n-activate-none"
+repository = "../worktrees/humanize"
+revision = "6fdd7ac85b7e594541faaaa88a2c809c16537bea"
+diff = "patches/humanize-6fdd7ac8-allow-i18n-activate-none.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-cf186b5d-fix-product-index-with-iterator-input"
+repository = "../worktrees/more-itertools"
+revision = "cf186b5de4797602fef76c3391da2d110b88a954"
+diff = "patches/more-itertools-cf186b5d-fix-product-index-with-iterator-input.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-1e61524a-fix-strutils-stop-singularize-mangling-words-end"
+repository = "../worktrees/boltons"
+revision = "1e61524a798ea73632029a013a7686036d5c126f"
+diff = "patches/boltons-1e61524a-fix-strutils-stop-singularize-mangling-words-end.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-f9021d50-fix-256-deprecate-mru-cache-decorator"
+repository = "../worktrees/cachetools"
+revision = "f9021d50cec8134a0da96a8fd19754a597adbad2"
+diff = "patches/cachetools-f9021d50-fix-256-deprecate-mru-cache-decorator.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-96276945-fix-i18n-get-default-locale-path"
+repository = "../worktrees/humanize"
+revision = "96276945545972edfe462ed9809719f931c27b56"
+diff = "patches/humanize-96276945-fix-i18n-get-default-locale-path.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-cca32949-fix-last-when-reversed-is-none"
+repository = "../worktrees/more-itertools"
+revision = "cca32949f12d473fd823e37a5530c30d2faa1332"
+diff = "patches/more-itertools-cca32949-fix-last-when-reversed-is-none.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-55dfe507-fix-fileutils-accept-os-pathlike-in-atomicsaver"
+repository = "../worktrees/boltons"
+revision = "55dfe5077bcb5fa76611b5f2a557ea6c442ad87c"
+diff = "patches/boltons-55dfe507-fix-fileutils-accept-os-pathlike-in-atomicsaver.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-d3598664-fix-256-deprecate-mru-cache-decorator"
+repository = "../worktrees/cachetools"
+revision = "d3598664ca921b11a35e42087b46a4686fa10f37"
+diff = "patches/cachetools-d3598664-fix-256-deprecate-mru-cache-decorator.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-e5a3976c-metric-fix-precision-format"
+repository = "../worktrees/humanize"
+revision = "e5a3976c5a053ae681ec388308d95065e4e35498"
+diff = "patches/humanize-e5a3976c-metric-fix-precision-format.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-ae37eb38-add-more-sample-tests-and-fix-bug-in-strict-opti"
+repository = "../worktrees/more-itertools"
+revision = "ae37eb38a1d3958d764ff3ec43107116dfe29135"
+diff = "patches/more-itertools-ae37eb38-add-more-sample-tests-and-fix-bug-in-strict-opti.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-d0a284fc-fix-indexedset-out-of-range-negative-indexing-wr"
+repository = "../worktrees/boltons"
+revision = "d0a284fc7ef1aebceb54798600d73be4eeb76ed8"
+diff = "patches/boltons-d0a284fc-fix-indexedset-out-of-range-negative-indexing-wr.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-1e478ef5-fix-131-add-cache-info-function-to-cached-decora"
+repository = "../worktrees/cachetools"
+revision = "1e478ef5c4a121404bc85b89083d300952cbdefe"
+diff = "patches/cachetools-1e478ef5-fix-131-add-cache-info-function-to-cached-decora.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-77112a4c-filesize-add-support-for-the-ronna-and-quetta-pr"
+repository = "../worktrees/humanize"
+revision = "77112a4cf39d57e233848f15cc0520776744d087"
+diff = "patches/humanize-77112a4c-filesize-add-support-for-the-ronna-and-quetta-pr.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-ab72fc8a-fix-unique-in-window-to-match-described-behavior"
+repository = "../worktrees/more-itertools"
+revision = "ab72fc8a4e120678525c3e2b67203c6cea462204"
+diff = "patches/more-itertools-ab72fc8a-fix-unique-in-window-to-match-described-behavior.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-609cabe9-fix-indexedset-slicing-after-removals-keep-iter"
+repository = "../worktrees/boltons"
+revision = "609cabe932a1ea1423b24568644945abb1b8bb84"
+diff = "patches/boltons-609cabe9-fix-indexedset-slicing-after-removals-keep-iter.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-814c057b-fix-131-add-cache-info-function-to-cached-decora"
+repository = "../worktrees/cachetools"
+revision = "814c057b4b90df69508f17fbdcceac3861c36dff"
+diff = "patches/cachetools-814c057b-fix-131-add-cache-info-function-to-cached-decora.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-647e7312-fix-issue-122"
+repository = "../worktrees/humanize"
+revision = "647e7312544b29ffdca6bd821a5ce98f29a49156"
+diff = "patches/humanize-647e7312-fix-issue-122.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-cd0a3a87-issue-707-fix-iterate-to-enable-func-to-raise-st"
+repository = "../worktrees/more-itertools"
+revision = "cd0a3a87d231033db06a3c222fe893025e398a86"
+diff = "patches/more-itertools-cd0a3a87-issue-707-fix-iterate-to-enable-func-to-raise-st.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-37dcd3a8-fix-indexedset-out-of-range-negative-indexing-wr"
+repository = "../worktrees/boltons"
+revision = "37dcd3a80b5da62f621fc3c87201c9d5720b6278"
+diff = "patches/boltons-37dcd3a8-fix-indexedset-out-of-range-negative-indexing-wr.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-0ace5340-fix-176-add-cache-decorator-parameters-as-attrib"
+repository = "../worktrees/cachetools"
+revision = "0ace534060d80a446777a31998eab8737227543a"
+diff = "patches/cachetools-0ace5340-fix-176-add-cache-decorator-parameters-as-attrib.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-ed6c3b02-support-timezone-aware-datetimes-in-naturaltime"
+repository = "../worktrees/humanize"
+revision = "ed6c3b0206ae91e4efc73d9cebbbf80b6bae8fff"
+diff = "patches/humanize-ed6c3b02-support-timezone-aware-datetimes-in-naturaltime.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-4a8b7eea-fixups-for-flake8-black"
+repository = "../worktrees/more-itertools"
+revision = "4a8b7eea8ebb6cc775b68f6327f0dd1aa96cac7a"
+diff = "patches/more-itertools-4a8b7eea-fixups-for-flake8-black.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-386ccc44-fix-indexedset-slicing-after-removals-keep-iter"
+repository = "../worktrees/boltons"
+revision = "386ccc44b51f84cdee4f041b528f86ba01cf2fa5"
+diff = "patches/boltons-386ccc44-fix-indexedset-slicing-after-removals-keep-iter.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-4eb0ad9e-fix-176-add-cache-decorator-parameters-as-attrib"
+repository = "../worktrees/cachetools"
+revision = "4eb0ad9e925c939b687559c14abd3773d8a284d5"
+diff = "patches/cachetools-4eb0ad9e-fix-176-add-cache-decorator-parameters-as-attrib.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-8705e296-fix-intword-for-1000-decillion"
+repository = "../worktrees/humanize"
+revision = "8705e2967ee610a36143e2379bf091d75a1ed9b7"
+diff = "patches/humanize-8705e296-fix-intword-for-1000-decillion.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-9245cd04-fix-issue-658-for-split-after"
+repository = "../worktrees/more-itertools"
+revision = "9245cd04c043d0d646497934df72549943d5f868"
+diff = "patches/more-itertools-9245cd04-fix-issue-658-for-split-after.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-4aa77cdd-fix-split-maxsplit-zero-handling"
+repository = "../worktrees/boltons"
+revision = "4aa77cddb5d06def130df6f09aefab4018fa487c"
+diff = "patches/boltons-4aa77cdd-fix-split-maxsplit-zero-handling.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-3d36f3df-fix-176-add-cache-decorator-parameters-as-attrib"
+repository = "../worktrees/cachetools"
+revision = "3d36f3df076c587501c1d7d388bca6395833bae4"
+diff = "patches/cachetools-3d36f3df-fix-176-add-cache-decorator-parameters-as-attrib.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-33005e5a-fix-intcomma-failing-with-a-string-as-input-when"
+repository = "../worktrees/humanize"
+revision = "33005e5abf19a5a1f0dd33441d73ff43fa906ca5"
+diff = "patches/humanize-33005e5a-fix-intcomma-failing-with-a-string-as-input-when.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-ddbbea2c-add-function-longest-common-prefix"
+repository = "../worktrees/more-itertools"
+revision = "ddbbea2c50b51d879ca72089ef267c6e46529dbe"
+diff = "patches/more-itertools-ddbbea2c-add-function-longest-common-prefix.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-766b5547-fix-strutils-bytes2human-rolls-over-at-exact-pow"
+repository = "../worktrees/boltons"
+revision = "766b5547392fe8d54c1e000098499dc556bb5cb7"
+diff = "patches/boltons-766b5547-fix-strutils-bytes2human-rolls-over-at-exact-pow.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-749a2c57-fix-159-pass-self-to-cachedmethod-key-function"
+repository = "../worktrees/cachetools"
+revision = "749a2c578b36cccf2c6c3366d3bfe2dd803142e5"
+diff = "patches/cachetools-749a2c57-fix-159-pass-self-to-cachedmethod-key-function.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-b1ee6875-fix-metric-0-crash"
+repository = "../worktrees/humanize"
+revision = "b1ee6875820839a59f1b6f4a5fedc7cad8883834"
+diff = "patches/humanize-b1ee6875-fix-metric-0-crash.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-6fe4e722-raise-valueerror-to-be-consistent-with-zip-stric"
+repository = "../worktrees/more-itertools"
+revision = "6fe4e7222cfc66441b99b988d12a11cf3dca1c3b"
+diff = "patches/more-itertools-6fe4e722-raise-valueerror-to-be-consistent-with-zip-stric.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "boltons-8a2a93d8-fix-tbutils-avoid-indexerror-in-parsedexception"
+repository = "../worktrees/boltons"
+revision = "8a2a93d8213e1fa4da30c8167ab1a18caad17a17"
+diff = "patches/boltons-8a2a93d8-fix-tbutils-avoid-indexerror-in-parsedexception.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-9dda91f9-fix-159-pass-self-to-cachedmethod-key-function"
+repository = "../worktrees/cachetools"
+revision = "9dda91f99b2adc5aec772bae24908dbb31fdb130"
+diff = "patches/cachetools-9dda91f9-fix-159-pass-self-to-cachedmethod-key-function.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-520aac16-fix-intword-for-negative-numbers"
+repository = "../worktrees/humanize"
+revision = "520aac16c448f3cfd72f7c5812b04a3238e77bb4"
+diff = "patches/humanize-520aac16-fix-intword-for-negative-numbers.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-9f4f31fa-fix-linter-complaints"
+repository = "../worktrees/more-itertools"
+revision = "9f4f31faabd327407951ed9dfef8cf0ff13b90d9"
+diff = "patches/more-itertools-9f4f31fa-fix-linter-complaints.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-ad93a2f3-fix-221-change-exact-time-of-expiration-in-ttlca"
+repository = "../worktrees/cachetools"
+revision = "ad93a2f3c0423f2e431d64575dd0a1709e05e88b"
+diff = "patches/cachetools-ad93a2f3-fix-221-change-exact-time-of-expiration-in-ttlca.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "humanize-03863fed-fix-intcomma-with-ndigits-0"
+repository = "../worktrees/humanize"
+revision = "03863fed6c2ba02cfd13d5b1e0b161f680c7b966"
+diff = "patches/humanize-03863fed-fix-intcomma-with-ndigits-0.patch"
+test_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".[tests]", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-395bdfc0-reimplement-zip-broadcast-to-fix-561"
+repository = "../worktrees/more-itertools"
+revision = "395bdfc00db80a36b36662a3bddf1f453289adf6"
+diff = "patches/more-itertools-395bdfc0-reimplement-zip-broadcast-to-fix-561.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-91aa4c63-fix-221-change-exact-time-of-expiration-in-ttlca"
+repository = "../worktrees/cachetools"
+revision = "91aa4c63f5716d8717ee2f898a01f40ce26986ae"
+diff = "patches/cachetools-91aa4c63-fix-221-change-exact-time-of-expiration-in-ttlca.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-82080967-handle-empty-in-zip-broadcast"
+repository = "../worktrees/more-itertools"
+revision = "82080967e4eaf89c448fc033cdb9fdc0ee9bdd2f"
+diff = "patches/more-itertools-82080967-handle-empty-in-zip-broadcast.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-4862ce33-fix-200-handle-missing-not-storing-cache-items"
+repository = "../worktrees/cachetools"
+revision = "4862ce336ca177dd79bafea67a05302c22102532"
+diff = "patches/cachetools-4862ce33-fix-200-handle-missing-not-storing-cache-items.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-355f5906-chunked-allow-chunk-size-to-be-of-size-none"
+repository = "../worktrees/more-itertools"
+revision = "355f590648646d8e992200cfb5f6570d4a97e52d"
+diff = "patches/more-itertools-355f5906-chunked-allow-chunk-size-to-be-of-size-none.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-c1cb3381-fix-200-handle-missing-not-storing-cache-items"
+repository = "../worktrees/cachetools"
+revision = "c1cb33811b3586be32217b9583307d4da66a66cf"
+diff = "patches/cachetools-c1cb3381-fix-200-handle-missing-not-storing-cache-items.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-49a4b3c9-fix-bugs-in-chunked-even"
+repository = "../worktrees/more-itertools"
+revision = "49a4b3c94b0d71cc4576df3df9ca90197b5ec9fc"
+diff = "patches/more-itertools-49a4b3c9-fix-bugs-in-chunked-even.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-e82cffcf-fix-174-improve-popitem-exception-context-handli"
+repository = "../worktrees/cachetools"
+revision = "e82cffcfc29acdedf27eba7bee361b0febe7b0a0"
+diff = "patches/cachetools-e82cffcf-fix-174-improve-popitem-exception-context-handli.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "more-itertools-2e81a562-fix-split-before-for-an-empty-collections"
+repository = "../worktrees/more-itertools"
+revision = "2e81a562fbaccc996c19c069090a53f52ec894fe"
+diff = "patches/more-itertools-2e81a562-fix-split-before-for-an-empty-collections.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300
+
+[[cases]]
+id = "cachetools-d5b25b8e-fix-174-improve-popitem-exception-context-handli"
+repository = "../worktrees/cachetools"
+revision = "d5b25b8e95dc8660011859a04c41e71a71de9ca7"
+diff = "patches/cachetools-d5b25b8e-fix-174-improve-popitem-exception-context-handli.patch"
+test_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q"]
+collect_command = ["uv", "run", "--with-editable", ".", "--with", "pytest==8.3.4", "python", "-m", "pytest", "-q", "--collect-only"]
+timeout_seconds = 300

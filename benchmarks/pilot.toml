@@ -1,0 +1,9 @@
+version = 1
+
+[[cases]]
+id = "synthetic-discount-regression"
+repository = "../examples/sample_repo"
+diff = "../examples/discount-regression.patch"
+test_command = ["{python}", "-m", "pytest", "-q"]
+collect_command = ["{python}", "-m", "pytest", "--collect-only", "-q"]
+timeout_seconds = 120

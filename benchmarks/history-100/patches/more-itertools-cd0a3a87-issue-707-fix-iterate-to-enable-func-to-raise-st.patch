@@ -1,0 +1,16 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 1facd8e..41a2fd8 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -475,10 +475,7 @@ def iterate(func, start):
+     """
+     while True:
+         yield start
+-        try:
+-            start = func(start)
+-        except StopIteration:
+-            break
++        start = func(start)
+ 
+ 
+ def with_iter(context_manager):
